@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://schemas.haulmont.com/cuba/screen/window.xsd"
+        caption="msg://contractorEdit.caption"
+        focusComponent="form"
+        messagesPack="com.company.contractor.contractor.web.screens.contractor">
+    <data>
+        <instance id="contractorDc"
+                  class="com.company.contractor.contractor.entity.Contractor">
+            <view extends="_local">
+                <property name="user" view="_minimal"/>
+                <property name="contractorTypes" view="_minimal">
+                    <property name="name"/>
+                </property>
+                <property name="inn"/>
+                <property name="kpp"/>
+                <property name="yurAddress"/>
+                <property name="passportData"/>
+            </view>
+            <loader/>
+        </instance>
+
+        <collection id="contractorTypeDc"
+                    class="com.company.contractor.contractor.entity.ContractorTypes">
+            <loader id="contractorTypesDl">
+                <query>select e from contractor_ContractorTypes e</query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="600"
+                width="800"/>
+    <layout expand="scrollBox" spacing="true">
+        <scrollBox id="scrollBox" spacing="true">
+            <form id="form" dataContainer="contractorDc">
+                <column width="350px">
+                    <lookupField id="typeContractorField"
+                                 property="contractorTypes"
+                                 optionsContainer="contractorTypeDc"
+                                 captionProperty="name"
+                                 caption="Тип контрагента"/>
+                    <lookupField id="userField" property="user" caption="Пользователь"/>
+                    <textField id="nameField" property="name" caption="Наименование"/>
+                    <textField id="commentaryField" property="commentary" caption="Комментарий"/>
+                    <textField id="phoneField" property="phone" caption="Телефон"/>
+                    <textField id="factAddressField" property="factAddress" caption="Фактический адрес"/>
+                    <lookupField id="statusContractField" property="contractorStatus" caption="Статус"/>
+                    <dateField id="dateTimeCreatedField" property="dateTimeCreated" caption="Дата создания"/>
+                    <dateField id="dateTimeCheckedField" property="dateTimeChecked" caption="Дата проверки"/>
+
+                    <textField id="innField" property="inn" caption="ИНН" visible="false"/>
+                    <textField id="kppField" property="kpp" caption="КПП" visible="false"/>
+                    <textField id="yurAddressField" property="yurAddress" caption="Юридический адрес" visible="false"/>
+                    <textField id="passportDataField" property="passportData" caption="Паспортные данные" visible="false"/>
+                </column>
+            </form>
+        </scrollBox>
+        <hbox id="editActions" spacing="true">
+            <button id="commitAndCloseBtn" action="windowCommitAndClose"/>
+            <button id="closeBtn" action="windowClose"/>
+        </hbox>
+    </layout>
+</window>
