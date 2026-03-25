@@ -1,6 +1,7 @@
 package com.company.contractor.contractor.entity;
 
 import com.company.contractor.contractor.enums.ContractorStatus;
+import com.haulmont.cuba.core.entity.HasUuid;
 import com.haulmont.cuba.core.entity.StandardEntity;
 import com.haulmont.cuba.security.entity.User;
 
@@ -9,9 +10,9 @@ import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Pattern;
 import java.time.LocalDateTime;
 
-@Table(name = "CONTRACTOR_CONTRACTOR")
-@Entity(name = "contractor_Contractor")
-public class Contractor extends StandardEntity {
+@Table(name = "CONTRACTOR_CONTRACTOR_ENTITY")
+@Entity(name = "contractor_Contractor_entity")
+public class Contractor extends StandardEntity implements HasUuid {
     private static final long serialVersionUID = 2853478244863090997L;
 
     @NotNull
